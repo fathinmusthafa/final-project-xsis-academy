@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Med.id Official</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-T3c6CoIi6uLrA9TneNEoa7RxnatzjcDSCmG1MXxSR1GAsXEV/Dwwykc2MPK8M2HN" crossorigin="anonymous">
+
+    <!----css3---->
+    <link rel="stylesheet" href="/dashboard/custom.css">
+
+    <!--google fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+    <!--google material icon-->
+    <link href="https://fonts.googleapis.com/css2?family=Material+Icons" rel="stylesheet">
+</head>
+
+<body class="d-flex flex-column">
+    <input type="text" id="pstatus" value="dashboardlogin" hidden=true disabled=true>
+    <div>
+        <!------top-navbar-start----------->
+
+        <div class="top-navbar">
+            <div class="xd-topbar">
+                <div class="row d-flex justify-content-between">
+                    <div class="col-5 col-md-3 col-lg-3 order-1 order-md-1 align-self-center text-white">
+                        <h2><i class="material-icons">local_hospital</i> Med.id</h2>
+                        <!-- <div class="xp-menubar">
+                                <span class="material-icons text-white">signal_cellular_alt</span>
+                            </div> -->
+                    </div>
+
+                    <div class="col-md-5 col-lg-6 order-3 order-md-2">
+                        <div class="xp-searchbar">
+                            <form>
+                                <div class="input-group align-self-center">
+                                    <input type="search" class="form-control" placeholder="Search">
+                                    <div class="input-group-append">
+                                        <button class="btn" type="submit" id="button-addon2"><i
+                                                class="material-icons">search</i></button>
+                                    </div>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+
+
+                    <div class="col-7 col-md-4 col-lg-3 order-2 order-md-3">
+                        <div class="text-center">
+                            <nav class="navbar p-0 justify-content-center">
+                                <ul class="nav navbar-nav flex-row ml-auto">
+                                    <li class="nav-item">
+                                        <button type="button" id="signupBtn" class="btn btn-secondary me-1 px-2 py-1"
+                                            data-bs-toggle="modal" data-bs-target="#modalVerifikasiEmail">
+                                            Sing up
+                                        </button>
+                                    </li>
+                                    <li class="nav-item">
+                                        <button class="btn btn-primary" type="button" id="idlogin">
+                                            Sign In
+                                        </button>
+                                    </li>
+                                </ul>
+                            </nav>
+                        </div>
+                    </div>
+
+                </div>
+
+                <div class="xp-breadcrumbbar text-center">
+                    <h4 class="page-title">Welcome</h4>
+                    <ol class="breadcrumb">
+                        <li class="breadcrumb-item"><a href="#">Med.id</a></li>
+                        <li class="breadcrumb-item active" aria-curent="page">Welcome</li>
+                    </ol>
+                </div>
+
+
+            </div>
+        </div>
+        <!------top-navbar-end----------->
+
+        <!------main-content-start----------->
+
+        <div class="col-sm-auto me-3 mx-3 p-6 my-3">
+            <div class="row row-cols-1 row-cols-md-4 g-4" id="isiContent">
+                <!-- <div class="col">
+                    <div class="card text-center h-100">
+                        <img src="https://cdn.icon-icons.com/icons2/979/PNG/256/Doctor_Male_icon-icons.com_75051.png"
+                            class="card-img-top " alt="caridokter">
+                        <div class="card-body">
+                            <h5 class="card-title">Temukan Dokter</h5>
+                            <p class="card-text">Pasien/Umum</p>
+                            <a href="#" id="cariDokter" class="btn btn-outline-primary">Find Now</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col">
+                    <div class="card text-center h-100">
+                        <img src="https://d1e8la4lqf1h28.cloudfront.net/images/542502_13-5-2022_13-4-29.jpeg"
+                            class="card-img-top " alt="cariobat">
+                        <div class="card-body">
+                            <h5 class="card-title">Temukan Obat</h5>
+                            <p class="card-text">Pasien/Umum</p>
+                            <a href="#" class="btn btn-outline-primary">Find Now</a>
+                        </div>
+                    </div>
+                </div> -->
+            </div>
+        </div>
+
+        <!------main-content-end----------->
+
+        <!-- Modal Start -->
+
+        <!-- Modal Login -->
+        <div class="modal fade" id="modalLogin">
+            <div class="modal-dialog">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title idModalTitle">Login</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <div class="modal-body isiModal">
+                        <form>
+                            <!-- Email input -->
+                            <div class="form-outline mb-4">
+                                <label class="form-label">Email address*</label>
+                                <input type="text" class="inputlogin form-control" placeholder="user1@email.com"
+                                    value="user1@email.com">
+                            </div>
+                            <!-- Password input -->
+                            <div class="form-outline mb-4">
+                                <label class="form-label">Password*</label>
+                                <input type="password" class="inputlogin form-control" placeholder="password1"
+                                    value="password1">
+                                <div id="isipassword"></div>
+                            </div>
+                            <!-- 2 column grid layout for inline styling -->
+                            <div class="row mb-4">
+                                <div class="col d-flex justify-content-center"></div>
+                                <div class="col">
+                                    <!-- Simple link -->
+                                    <a id="forgotpass">Lupa Password?</a>
+                                </div>
+                            </div>
+                            <!-- Submit button -->
+                            <div class="d-grid gap-2 col-6 mx-auto">
+                                <button class="btn btn-primary loginbtn" type="button">Sign in</button>
+                            </div>
+                            <!-- Register buttons -->
+                            <div class="text-center">
+                                <p>Not a member? <a id="regis">Daftar</a></p>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Modal End -->
+
+        <!----add-modal start--------->
+        <!-- Modal verivikasi email -->
+        <div class="modal fade" id="modalVerifikasiEmail" aria-labelledby="exampleModalLabel" aria-hidden="true">
+            <div class="modal-dialog">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title" id="exampleModalLabel">Daftar</h5>
+                        <button type="button" class="btn-close" aria-label="Close"></button>
+                    </div>
+                    <div class="modal-body">
+                        <span>Masukan Email Anda. Kami akan melakukan Pengecekan</span><br><br>
+                        <span>Email*</span>
+                        <input type="text" class="form-control" placeholder="Contoh@gmail.com" id="email"
+                            name="regisEmail">
+                        <div id="isiemail"></div>
+                    </div>
+                    <div class="mx-auto mb-3">
+                        <button type="button" class="btn btn-primary" id="btnemail">Kirim OTP</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- Tutup Modal verivikasi email -->
+
+        <!-- Modal Kode OTP -->
+        <div class="modal fade" id="modalKodeOTP" aria-labelledby="exampleModalLabel" aria-hidden="true">
+            <div class="modal-dialog">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title" id="exampleModalLabel">Verifikasi Email</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <div class="modal-body">
+                        <span>Masukkan kode OTP yang telah dikirimkan ke
+                            email anda</span><br><br>
+                        <input type="text" class="form-control" id="token" name="regisOtp">
+                        <div id="isiotp"></div>
+                        <div class="col input-group  d-flex justify-content-center">
+                            <div id="timeout"></div>
+                        </div>
+                    </div>
+                    <div class="mx-auto mb-3">
+                        <button type="button" class="btn btn-primary " id="btntoken">Konfrimasi OTP</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- Tutup Modal Kode OTP -->
+
+        <!-- Modal Masukan Password -->
+        <div class="modal fade" id="modalMasukanPassword" aria-labelledby="exampleModalLabel" aria-hidden="true">
+            <div class="modal-dialog">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title" id="exampleModalLabel">Set Password</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <div class="modal-body">
+                        <label class="form-label">Masukkan pasword baru untuk akun
+                            anda</label>
+                        <div class="mb-3">
+                            <div class="form-text">Password</div>
+                            <input type="password" class="form-control" id="password" name="regisPass1">
+                            <div id="isipass"></div>
+                        </div>
+                        <div class="mb-3">
+                            <div class="form-text">Msukkan ulang Password</div>
+                            <input type="password" class="form-control" id="password2" name="regisPass2">
+                            <div id="isipass2"></div>
+                        </div>
+                    </div>
+                    <div class="mx-auto mb-3 ">
+                        <button type="button" class="btn btn-primary" id="btnpassword">Set Password</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- Tutup Modal Masukan Password -->
+
+        <!-- Modal Daftar -->
+        <div class="modal fade" id="modalDaftar" aria-labelledby="exampleModalLabel" aria-hidden="true">
+            <div class="modal-dialog">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title" id="exampleModalLabel">Daftar</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <div class="modal-body">
+                        <div class="mb-3">
+                            <div class="form-text">Nama Lengkap*</div>
+                            <input type="text" class="form-control" id="inputnama">
+                            <div id="isinama"></div>
+                        </div>
+
+                        <div class="form-text">Nomor handphone*
+                            <div class=" input-group mb-3">
+                                <div class="input-group-prepend">
+                                    <span class="input-group-text">+62</span>
+                                </div>
+                                <input type="tel" class="form-control" aria-label="Phone" aria-describedby="phone-input"
+                                    id="inputnoHp">
+                            </div>
+                            <div id="isinoHP"></div>
+                        </div>
+
+                        <div for="referrer">Daftar Sebagai</div>
+                        <div class="input-group mb-3">
+                            <select id="inputGrupDaftar" class="form-select showrole"
+                                aria-label="Default select example">
+                                <!-- <option selected>Pilih</option>
+                                <option value="1">Dokter</option>
+                                <option value="2">Admin</option>
+                                <option value="3">Pasien</option> -->
+                            </select>
+                            <div id="isiRole"></div>
+                        </div>
+                    </div>
+                    <div class="mx-auto mb-3">
+                        <button type="button" class="btn btn-primary" id="btndaftar">Daftar</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- Tutup Modal Daftar -->
+
+        <!-- Modal lupa Password -->
+        <div class="modal fade" id="modallupaPass" aria-labelledby="exampleModalLabel" aria-hidden="true">
+            <div class="modal-dialog">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title" id="exampleModalLabel">Lupa Password</h5>
+                        <button type="button" class="btn-close" aria-label="Close"></button>
+                    </div>
+                    <div class="modal-body">
+                        <span>Masukan Email Anda. Kami akan melakukan Pengecekan</span><br><br>
+                        <span>Email*</span>
+                        <input type="text" class="form-control" placeholder="Contoh@gmail.com" id="email2" name="EmailLupaPass">
+                        <div id="isiemail2"></div>
+                    </div>
+                    <div class="mx-auto mb-3">
+                        <button type="button" class="btn btn-primary" id="btnlupapass">Kirim OTP</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- Tuutup Modal lupa Password -->
+
+        <!-- Modal verifikasi email pada lupa password -->
+        <div class="modal fade" id="modalverivikasiOtp" aria-labelledby="exampleModalLabel" aria-hidden="true">
+            <div class="modal-dialog">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title" id="exampleModalLabel">Verifikasi Email</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <div class="modal-body">
+                        <span>Masukkan kode OTP yang telah dikirimkan ke
+                            email anda</span><br><br>
+                        <input type="text" class="form-control" id="token2" name="regisOtpLupaPass">
+                        <div id="isiotp2"></div>
+                        <div class="col input-group  d-flex justify-content-center">
+                            <div id="timeout2"></div>
+                        </div>
+                    </div>
+                    <div class="mx-auto mb-3">
+                        <button type="button" class="btn btn-primary " id="btnkonfrimOtp">Konfrimasi OTP</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- Tuutup Modal verifikasi email pada lupa password -->
+
+        <!-- Modal Set Password pada lupa password -->
+        <div class="modal fade" id="modalsetPass" aria-labelledby="exampleModalLabel" aria-hidden="true">
+            <div class="modal-dialog">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title" id="exampleModalLabel">Set Password</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <div class="modal-body">
+                        <label class="form-label">Masukkan pasword baru untuk akun
+                            anda</label>
+                        <div class="mb-3">
+                            <div class="form-text">Password</div>
+                            <input type="password" class="form-control" id="updatePass" name="setpasslupa">
+                            <div id="isilupaPass"></div>
+                        </div>
+                        <div class="mb-3">
+                            <div class="form-text">Msukkan ulang Password</div>
+                            <input type="password" class="form-control" id="updatePass2" name="konfrimpassLupa">
+                            <div id="isilupaPass2"></div>
+                        </div>
+                    </div>
+                    <div class="mx-auto mb-3 ">
+                        <button type="button" class="btn btn-primary" id="btnpassLupa"
+                            data-bs-dismiss="#modalsetPass">Set Password</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- Tutup Modal Set Password pada lupa password -->
+
+        <!-- modal untuk cari dokter -->
+        <div class="modal fade" id="modalCariDokter">
+            <div class="modal-dialog">
+                <div class="modal-content" style="height: 700px; width: 600px;">
+                    <div class="modal-header">
+                        <div>
+                            <h1 class="text-primary modal-title">Cari Dokter</h1>
+                            <p>Masukkan minimal 1 kata kunci untuk pencarian dokter Anda</p>
+                        </div>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+
+                    <div class="modal-body isiModal">
+                        <div class="container mt-3">
+
+                            <form>
+                                <div class="mb-3">
+                                    <label for="disabledSelect" class="form-label">Lokasi</label>
+                                    <select class="form-select lokasi">
+
+                                    </select>
+                                </div>
+                                <div class="mb-3">
+                                    <label for="disabledTextInput" class="form-label">Nama Dokter</label>
+                                    <input type="text" class="form-control namaDokter">
+                                </div>
+                                <div class="mb-3">
+                                    <label for="disabledSelect" class="form-label">Spesialisasi/SubSpesialisasi</label>
+                                    <select class="form-select spesialisasi">
+
+                                    </select>
+                                    <div id="isiSps"></div>
+
+                                </div>
+                                <div class="mb-3">
+                                    <label for="disabledSelect" class="form-label">Tindakan Medis</label>
+                                    <select class="form-select tindakan">
+
+                                    </select>
+                                </div>
+                                <div class="d-flex flex-row justify-content-center mt-5">
+                                    <button type="button" class="btn btn-outline-primary aturUlang"
+                                        style="width: 115px; height: 48px;">Atur Ulang</button>
+                                    <button type="button" class="btn btn-primary ms-3 caridok"
+                                        style="width: 115px; height: 48px;">Cari</button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- batas modal dinamis --untuk cari dokter -->
+
+        <!----edit-modal end--------->
+
+    </div>
+    <!----footer-design------------->
+
+    <footer class="footer mt-auto">
+        <div class="container-fluid">
+            <div class="footer-in">
+                <p class="mb-0">@Copyrigth Batch 328 A. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+</body>
+<script src="/jquery-3.7.1.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"
+    integrity="sha384-C6RzsynM9kWDrMNeT87bh95OGNyZPhcTNXj1NW7RuBCsyN/o0jlpcV8Qyq46cDfL"
+    crossorigin="anonymous"></script>
+<script type="text/JavaScript" src="/dokter/caridokter.js"></script>
+<script type="text/JavaScript" src="/dashboard/dashboard.js"></script>
+
+
+</html>

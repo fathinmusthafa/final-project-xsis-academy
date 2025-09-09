@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contoh Halaman HTML dengan Bootstrap 5.3.2</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-T3c6CoIi6uLrA9TneNEoa7RxnatzjcDSCmG1MXxSR1GAsXEV/Dwwykc2MPK8M2HN" crossorigin="anonymous">
+
+    <!----css3---->
+    <link rel="stylesheet" href="/dashboard/custom.css" />
+
+</head>
+
+<body class="d-flex flex-column">
+
+    <div class="wrapper flex-shrink-0">
+        <div class="content ">
+
+            <!-- start breadcummbar -->
+            <div class="prof-breadcrumbbar">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item"><a href="http://localhost:80/">Dashboard</a></li>
+                    <li class="breadcrumb-item active" aria-curent="page">Hak Akses</li>
+                </ol>
+            </div>
+
+            <!-- card Table -->
+            <div class="container mt-5">
+                <div class="row d-flex justify-content-center">
+                    <div class="col-8">
+                        <div class="card">
+                            <div class="card-header">
+                                <div class="d-flex justify-content-between">
+                                    <input type="text" class="form-control me-2" placeholder="Cari" id="inputcari">
+                                    <button type="button" class="btn btn-primary" id="btnTambah">Tambah</button>
+                                </div>
+                            </div>
+                            <div class="card-body" id="hakakses">
+
+                            </div>
+                            <div class="card-footer d-flex justify-content-end" id="page">
+                                Paging Halaman
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Modal Tambah Role -->
+            <div class="modal fade" id="modalTambahRole" aria-labelledby="exampleModalLabel" aria-hidden="true">
+                <div class="modal-dialog">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <h5 class="modal-title" id="exampleModalLabel">TAMBAH HAK AKSES</h5>
+                            <button type="button" class="btn-close" aria-label="Close" data-bs-dismiss="modal"></button>
+                        </div>
+                        <div class="modal-body">
+                            <span>Name*</span>
+                            <input type="text" class="form-control mb-4" id="Rolename" name="nameRole">
+                            <div id="isitambahRole"></div>
+                            <span>Kode*</span>
+                            <input type="text" class="form-control mb-3" id="Rolekode" name="kodeRole">
+                            <div id="isitambahRole2"></div>
+                        </div>
+                        <div class="d-flex justify-content-end mb-3 px-2">
+                            <div class="row ml-4">
+                                <div class="col">
+                                    <button type="button" class="btn btn-warning" id="btntambahBatal">Batal</button>
+                                </div>
+                                <div class="col">
+                                    <button type="button" class="btn btn-info" id="btntambahSimpan">Simpan</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- Tutup Modal Tambah Role -->
+
+
+            <!-- Modal Ubah Role -->
+            <div class="modal fade" id="modalUbahRole" aria-labelledby="exampleModalLabel" aria-hidden="true">
+                <div class="modal-dialog">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <h5 class="modal-title" id="exampleModalLabel">UBAH HAK AKSES</h5>
+                            <button type="button" class="btn-close" aria-label="Close" data-bs-dismiss="modal"></button>
+                        </div>
+                        <div class="modal-body">
+                            <input type="text" th:value="${hUserlogin}" id="idUser" hidden=true>
+                            <span>Name*</span>
+                            <input type="text" class="form-control mb-4" id="RoleUbahname" name="nameubahRole">
+                            <div id="isiubahRole"></div>
+                            <span>Kode*</span>
+                            <input type="text" class="form-control mb-3" id="RoleUbahkode" name="kodeubahRole">
+                            <div id="isiubahRole2"></div>
+                        </div>
+                        <div class="d-flex justify-content-end mb-3 px-2">
+                            <div class="row ml-4">
+                                <div class="col">
+                                    <button type="button" class="btn btn-warning" id="btnBatalUbah">Batal</button>
+                                </div>
+                                <div class="col">
+                                    <button type="button" class="btn btn-info" id="btnSimpanUbah">Simpan</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- Tutup Modal Ubah Role -->
+
+            <!-- Modal Hapus Role -->
+            <div class="modal fade" id="modalHapusRole" aria-labelledby="exampleModalLabel" aria-hidden="true">
+                <div class="modal-dialog">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <h5 class="modal-title" id="exampleModalLabel">HAPUS !</h5>
+                            <button type="button" class="btn-close" aria-label="Close" data-bs-dismiss="modal"></button>
+                        </div>
+                        <div class="modal-body">
+                            <div class="row">
+                                <div class="col">
+                                    Anda ingin menghapus <b id="RoleHapusname"></b> ?
+                                </div>
+                            </div>
+                        </div>
+                        <div class="d-flex justify-content-end mb-3 px-2">
+                            <div class="row ml-4">
+                                <div class="col">
+                                    <button type="button" class="btn btn-warning" id="btnBatalHapus">Tidak</button>
+                                </div>
+                                <div class="col">
+                                    <button type="button" class="btn btn-info" id="btnSimpanHapus">Ya</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- Tutup Modal Hapus Role-->
+
+        </div>
+    </div>
+
+    <!----footer-design------------->
+
+    <footer class="footer mt-auto">
+        <div class="container-fluid">
+            <div class="footer-in">
+                <p class="mb-0">@Copyrigth Batch 328 A. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+</body>
+<script src="/jquery-3.7.1.js"></script>
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"
+    integrity="sha384-C6RzsynM9kWDrMNeT87bh95OGNyZPhcTNXj1NW7RuBCsyN/o0jlpcV8Qyq46cDfL"
+    crossorigin="anonymous"></script>
+<script type="text/JavaScript" src="/hakakses/hakakses.js"></script>
+
+</html>

@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <!-- Required meta tags -->
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
+    <script src="https://kit.fontawesome.com/a7f531a05e.js" crossorigin="anonymous"></script>
+
+    <title >Cari Dokter</title>
+  </head>
+  <body>
+    <input type="text" value="hasilcari" id="pageStatus" hidden="true">
+    <div>
+        <div class="container-fluid p-3 bg-info">
+            <div class="mt-1 me-4">
+                <span><a href="http://localhost:80/">Beranda</a></span>
+                <span>/</span>
+                <span><a href="">Cari Dokter</a></span>
+            </div>
+        </div>
+        <div class="container">
+            <div class="row">
+                <div class="col-6" id="isiPar">
+                    <!-- <p class="fs-5 mt-3" >Hasil pencarian berdasarkan kata kunci: Jabodetabek, Spesialisasi/SubSpesialasi</p> -->
+                </div>
+                <div class="col-2 offset-4">
+                    <button type="button" class="btn btn-outline-info mt-4 ulangCari" style="height: 50px;">Ulangi Pencarian</button>
+                </div>
+            </div>
+            <div class="row" id="hasilCariDokter">
+                
+            </div>
+                    <!--  -->
+            
+            <div class="d-flex justify-content-end" id="hasilcariPagination">
+
+            </div>
+
+        </div>
+    </div>
+
+    <!-- modal untuk cari dokter -->
+    <div class="modal" id="modalUlangCaridokter">
+        <div class="modal-dialog" >
+            <div class="modal-content" style="height: 700px; width: 600px;">
+                <div class="modal-header">
+                    <div>
+                        <h1 class="text-primary modal-title">Modal title</h1>
+                        <p>Masukkan minimal 1 kata kunci untuk pencarian dokter Anda</p>
+                    </div>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                
+                <div class="modal-body isiModal">
+                    <div class="container mt-3">
+              
+                      <form>
+                        <div class="mb-3">
+                            <label for="disabledSelect" class="form-label">Lokasi</label>
+                            <select class="form-select lokasi" >
+                              
+                            </select>
+                        </div>
+                        <div class="mb-3">
+                          <label for="disabledTextInput" class="form-label">Nama Dokter</label>
+                          <input type="text" class="form-control namaDokter" >
+                        </div>
+                        <div class="mb-3">
+                          <label for="disabledSelect" class="form-label">Spesialisasi/SubSpesialisasi</label>
+                          <select class="form-select spesialisasi" >
+                            
+                          </select>
+                          <div id="isiSps"></div>
+                          
+                        </div>
+                        <div class="mb-3">
+                            <label for="disabledSelect" class="form-label">Tindakan Medis</label>
+                            <select class="form-select tindakan" >
+                            
+                            </select>
+                        </div>
+                        <div class="d-flex flex-row justify-content-center mt-5">
+                            <button type="button" class="btn btn-outline-primary aturUlang" style="width: 115px; height: 48px;">Atur Ulang</button>
+                            <button type="button" class="btn btn-primary ms-3 caridok" style="width: 115px; height: 48px;">Cari</button>
+                        </div>
+                    </form>
+                  </div> 
+                </div>
+            </div>
+        </div>
+  </div> 
+    <!-- batas modal dinamis --untuk cari dokter -->
+    
+
+    <!-- Optional JavaScript; choose one of the two! -->
+
+    <!-- Option 1: Bootstrap Bundle with Popper -->
+    <script src="/jquery-3.7.1.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-MrcW6ZMFYlzcLA8Nl+NtUVF0sA7MsXsP1UyJoMp4YLEuNSfAP+JcXn/tWtIaxVXM" crossorigin="anonymous"></script>
+    <script src="/dokter/caridokter.js"></script>
+  </body>
+</html>

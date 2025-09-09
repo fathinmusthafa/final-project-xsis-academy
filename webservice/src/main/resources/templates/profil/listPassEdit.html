@@ -1,0 +1,42 @@
+    <body>
+        <input type="text" value="editPass" id="pageStatus" hidden=true>
+        <div><h3 class="text-primary">Ubah Password</h3></div>
+        <div><h4 >Masukan Password Anda Saat Ini</h4></div>
+        <div><span>Password*</span></div>
+        <div><input type="password" class="input4 form-control"></div>
+        <p style="color: red; font-style: italic; font-size:small;"hidden id="errorPass3">*Password tidak boleh kosong</p>
+        <p style="color: red; font-style: italic; font-size:small;"hidden id="errorPass2">*Password kurang dari 8 karakter</p>
+        <p style="color: red; font-style: italic; font-size:small;"hidden id="errorPass4">*Password tidak memiliki karakter unik</p>
+
+        <div>&nbsp;</div>
+    
+        <div><span>Masukan ulang password*</span></div>
+        <div><input type="password" class="input4 form-control"></div>
+        <p style="color: red; font-style: italic; font-size:small;"hidden id="errorPass">*Password tidak sama</p>
+        
+        <div>&nbsp;</div>
+        
+    
+    <script>
+        
+    //     $("#profilPassEdtBtn").click(function () {
+    //         if(document.getElementsByClassName("input4")[0]<8){
+    //             document.getElementById("errorPass2").hidden = false;
+    //         }
+    //         else{document.getElementById("errorPass2").hidden = true;}
+    //     // if(document.getElementsByClassName("input4")[0]!=document.getElementsByClassName("input4")[1]){
+    //     // document.getElementById("errorPass").hidden = false; }
+    //     // else{document.getElementById("errorPass").hidden = true;}
+    // })
+        
+    </script>
+        <div class="d-flex justify-content-end">
+            <input type="button" class="btn btn-primary" value="Simpan" id="profilPassEdtBtn">
+            <input type="button" class="btn btn-outline-info" value="Batal" id="profilPassEdtBatal">
+        </div>
+
+    </body>
+    <!-- <script src="jquery-3.7.1.js"></script> -->
+    <script type="text/JavaScript" src="/profile/profile.js"></script>
+
+    </html>
